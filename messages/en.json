@@ -1,0 +1,53 @@
+{
+  "title": "FHIR NLP Query Interface",
+  "patients_count": "{count} Patients",
+  "resultsCount": "{count} Patients",
+  "processing": "Processing query...",
+  "error": "Error: {message}",
+  "intent": "Intent",
+  "fhir_url": "FHIR URL",
+
+  "filters": {
+    "age": "Age",
+    "diagnosis": "Diagnosis",
+    "all": "All",
+    "search": "Search",
+    "query_placeholder": "Enter natural language query...",
+    "loading": "Loading...",
+    "conditions": {
+     "44054006": "Hypertension",
+    "38341003": "Diabetes",
+    "195967001": "Asthma",
+    "414916001": "Cancer",
+    "123456": "Obesity"
+  }
+  },
+
+  "charts": {
+    "bar_title": "Patients per Condition",
+    "pie_title": "Condition Distribution",
+    "patientsPerCondition": "Patients per Condition",
+    "numberOfPatients": "Number of Patients",
+    "conditionDistribution": "Condition Distribution",
+    "patients": "Patients"
+  },
+
+  "table": {
+    "name": "Name",
+    "age": "Age",
+    "condition": "Condition",
+    "no_data": "No data available"
+  },
+   "NotFound": {
+    "title": "Page Not Found",
+    "message": "Sorry, the page you are looking for does not exist.",
+    "goHome": "Go back to homepage"
+  },
+  "conditions": {
+    "hypertension": "Hypertension",
+    "diabetes": "Diabetes",
+    "asthma": "Asthma",
+    "cancer": "Cancer",
+    "obesity": "Obesity"
+  }
+}
