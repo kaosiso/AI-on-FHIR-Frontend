@@ -12,6 +12,9 @@
     "diagnosis": "Diagnosis",
     "all": "All",
     "search": "Search",
+    "over": "Over",
+    "under": "Under",
+    "equal": "Equal",
     "query_placeholder": "Enter natural language query...",
     "loading": "Loading...",
     "conditions": {
@@ -29,7 +32,9 @@
     "patientsPerCondition": "Patients per Condition",
     "numberOfPatients": "Number of Patients",
     "conditionDistribution": "Condition Distribution",
-    "patients": "Patients"
+    "patients": "Patients",
+     "noDataPie": "No data available for pie chart.",
+   "noConditionsPie": "No conditions available for pie chart."
   },
 
   "table": {

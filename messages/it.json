@@ -12,6 +12,9 @@
     "diagnosis": "Diagnosi",
     "all": "Tutti",
     "search": "Cerca",
+     "over": "Maggiore di",
+    "under": "Minore di",
+    "equal": "Uguale a",
     "query_placeholder": "Inserisci query in linguaggio naturale...",
     "loading": "Caricamento...",
     "conditions": {
@@ -29,7 +32,10 @@
     "patientsPerCondition": "Pazienti per Condizione",
     "numberOfPatients": "Numero di Pazienti",
     "conditionDistribution": "Distribuzione delle Condizioni",
-    "patients": "Pazienti"
+    "patients": "Pazienti",
+    "noDataPie": "Nessun dato disponibile per il grafico a torta.",
+    "noConditionsPie": "Nessuna condizione disponibile per il grafico a torta."
+
   },
 
   "table": {

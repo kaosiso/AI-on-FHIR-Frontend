@@ -20,22 +20,10 @@ export default function HomePage() {
   const [suggestions, setSuggestions] = useState([]);
   const [filterAge, setFilterAge] = useState('');
   const [filterDiagnosis, setFilterDiagnosis] = useState('all');
+  const [allConditions, setAllConditions] = useState([]); 
 
-  // Build conditions with code + name for dropdown
-  const conditions = [
-    ...new Map(
-      results.map(r => [r.condition_code, { name: r.condition_name, code: r.condition_code }])
-    ).values()
-  ];
-
-  
-  // Map from name -> code for easier search calls
-  const conditionCodeMap = {};
-  conditions.forEach(c => (conditionCodeMap[c.name] = c.code));
-
-  // Fetch autocomplete suggestions as user types
+  // Fetch autocomplete suggestions
   useEffect(() => {
-    
     if (!query.trim()) {
       setSuggestions([]);
       return;
@@ -52,7 +40,28 @@ export default function HomePage() {
     fetch();
   }, [query]);
 
-  // Fetch all patients by default when page loads
+  // Fetch all conditions (once)
+  useEffect(() => {
+    const fetchAllConditions = async () => {
+      try {
+        const response = await processNLQuery('List all conditions');
+        if (response?.conditions) {
+          setAllConditions(response.conditions);
+        } else if (response?.patients?.length) {
+          // fallback: extract from patients
+          const unique = new Map(
+            response.patients.map(p => [p.condition_code, { name: p.condition_name, code: p.condition_code }])
+          );
+          setAllConditions([...unique.values()]);
+        }
+      } catch (err) {
+        console.error('Failed to load conditions:', err);
+      }
+    };
+    fetchAllConditions();
+  }, []);
+
+  // Default: load all patients
   useEffect(() => {
     const fetchAllPatients = async () => {
       try {
@@ -66,24 +75,14 @@ export default function HomePage() {
     fetchAllPatients();
   }, []);
 
-  const handleSearch = async (diagnosisCode = null) => {
-    if (!query.trim()) return;
-    setLoading(true);
-    setError(null);
-
-    try {
-      const response = await processNLQuery(query, diagnosisCode);
-      setResults(response.patients);
-      setQueryDetails(response.query_details);
-    } catch (err) {
-      console.error('Search failed:', err);
-      setError(err.message || t('error.connection')); 
-      setResults([]);
-      setQueryDetails(null);
-    } finally {
-      setLoading(false);
-    }
+  const handleSearch = async (data) => {
+    if (!data) return;
+    setResults(data.patients || []);
+    setQueryDetails(data.query_details || null);
   };
+
+  const conditionCodeMap = {};
+  allConditions.forEach(c => (conditionCodeMap[c.code] = c.name));
 
   return (
     <div className="p-8 space-y-6">
@@ -99,7 +98,7 @@ export default function HomePage() {
         setFilterAge={setFilterAge}
         filterDiagnosis={filterDiagnosis}
         setFilterDiagnosis={setFilterDiagnosis}
-        conditions={conditions}
+        conditions={allConditions}  
         conditionCodeMap={conditionCodeMap}
         onSearch={handleSearch}
         suggestions={suggestions}
@@ -110,21 +109,14 @@ export default function HomePage() {
 
       {queryDetails && (
         <div className="p-4 bg-gray-100 rounded">
-          <p>
-            <strong>Intent:</strong> {queryDetails.intent}
-          </p>
-          <p>
-            <strong>FHIR URL:</strong>{' '}
-            <code>{queryDetails.simulated_fhir_url}</code>
-          </p>
+          <p><strong>Intent:</strong> {queryDetails.intent}</p>
+          <p><strong>FHIR URL:</strong> <code>{queryDetails.simulated_fhir_url}</code></p>
         </div>
       )}
 
       {queryDetails && (
         queryDetails.intent === 'COUNT' ? (
-          <h2 className="text-xl">
-            {t('resultsCount', { count: results.length })}
-          </h2>
+          <h2 className="text-xl">{t('resultsCount', { count: results.length })}</h2>
         ) : (
           <FhirTable data={results} />
         )
@@ -133,7 +125,7 @@ export default function HomePage() {
       {results.length > 0 && (
         <div className="flex flex-wrap gap-10 mt-6">
           <BarChartComponent data={results} />
-          <PieChartComponent data={results} conditions={conditions} />
+          <PieChartComponent data={results} conditions={allConditions} />
         </div>
       )}
     </div>

@@ -12,6 +12,9 @@
     "diagnosis": "Diagnostic",
     "all": "Tous",
     "search": "Rechercher",
+     "over": "Supérieur à",
+    "under": "Inférieur à",
+    "equal": "Égal à",
     "query_placeholder": "Entrez une requête en langage naturel...",
     "loading": "Chargement...",
      "conditions": {
@@ -29,7 +32,10 @@
     "patientsPerCondition": "Patients par Condition",
     "numberOfPatients": "Nombre de Patients",
     "conditionDistribution": "Répartition des Conditions",
-    "patients": "Patients"
+    "patients": "Patients",
+    "noDataPie": "Aucune donnée disponible pour le graphique circulaire.",
+    "noConditionsPie": "Aucune condition disponible pour le graphique circulaire."
+
   },
 
   "table": {
