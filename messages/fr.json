@@ -15,11 +15,11 @@
     "query_placeholder": "Entrez une requête en langage naturel...",
     "loading": "Chargement...",
      "conditions": {
-       "44054006": "Hypertension",
-      "38341003": "Diabète",
+       "38341003": "Hypertension",
+      "44054006": "Diabète",
       "195967001": "Asthme",
-      "414916001": "Cancer",
-      "123456": "Obésité"
+      "363346000": "Cancer",
+      "414915002": "Obésité"
     }
   },
 

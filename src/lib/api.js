@@ -7,7 +7,7 @@ export async function translateText(text, targetLang, sourceLang = "auto") {
   if (!text?.trim() || targetLang === "en") return text;
 
   try {
-    const res = await fetch(`${API_BASE_URL}/api/translate`, { // <- use API_BASE_URL
+    const res = await fetch(`${API_BASE_URL}/api/translate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text, targetLang, sourceLang }),

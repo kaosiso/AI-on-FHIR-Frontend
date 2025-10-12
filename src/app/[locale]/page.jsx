@@ -28,12 +28,14 @@ export default function HomePage() {
     ).values()
   ];
 
+  
   // Map from name -> code for easier search calls
   const conditionCodeMap = {};
   conditions.forEach(c => (conditionCodeMap[c.name] = c.code));
 
   // Fetch autocomplete suggestions as user types
   useEffect(() => {
+    
     if (!query.trim()) {
       setSuggestions([]);
       return;

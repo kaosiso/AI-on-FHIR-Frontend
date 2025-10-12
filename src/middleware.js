@@ -3,7 +3,6 @@ import { NextResponse } from 'next/server';
 export function middleware(request) {
   const { pathname } = request.nextUrl;
 
-  // Skip API, _next/static, and favicon
   if (
     pathname.startsWith('/api') ||
     pathname.startsWith('/_next') ||
@@ -16,7 +15,7 @@ export function middleware(request) {
   if (pathname === '/') {
     const url = request.nextUrl.clone();
     url.pathname = '/en';
-    return NextResponse.redirect(url, 308); // permanent redirect
+    return NextResponse.redirect(url, 308); 
   }
 
   return NextResponse.next();

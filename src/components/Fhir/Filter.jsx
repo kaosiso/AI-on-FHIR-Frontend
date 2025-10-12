@@ -18,7 +18,7 @@ export default function Filters({
   suggestions,
   conditionCodeMap = {},
 }) {
-  const t = useTranslations('filters'); // namespace is 'filters'
+  const t = useTranslations('filters'); 
   const locale = useLocale(); 
 
   const handleCombinedSearch = async () => {
@@ -29,8 +29,12 @@ export default function Filters({
     }
 
     if (filterDiagnosis && filterDiagnosis !== 'all') {
-      combinedQuery += ` with ${filterDiagnosis}`;
+      const diagnosisText = `with ${filterDiagnosis}`;
+      if (!combinedQuery.includes(diagnosisText)) {
+        combinedQuery += ` ${diagnosisText}`;
+      }
     }
+
 
     if (!combinedQuery.trim()) {
       combinedQuery = 'List all patients';
@@ -78,7 +82,6 @@ export default function Filters({
           <SelectValue placeholder={t('diagnosis')} /> 
         </SelectTrigger>
         <SelectContent>
-          {/* Use t('all') directly because useTranslations('filters') already scopes it */}
           <SelectItem value="all">{t('all')}</SelectItem>
 
           {/* Map conditions and translate using conditions.{code} */}
