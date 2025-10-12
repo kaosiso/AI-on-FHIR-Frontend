@@ -8,7 +8,7 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 # Set environment variable to suppress Next.js build telemetry
-ENV NEXT_TELEMETRY_DISABLED 1
+ENV NEXT_TELEMETRY_DISABLED=1
 
 # Copy package.json and package-lock.json first to cache the dependencies layer
 COPY package.json package-lock.json ./
@@ -29,9 +29,9 @@ RUN npm run build
 FROM node:20-alpine AS runner
 
 # Set environment variables for production runtime
-ENV NODE_ENV production
+ENV NODE_ENV=production
 # Ensure the Next.js server binds to the correct interface inside the container
-ENV HOST 0.0.0.0
+ENV HOST=0.0.0.0
 
 # Set working directory
 WORKDIR /app
