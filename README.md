@@ -54,6 +54,8 @@ yarn install
 
 3. Create a `.env.local` file to set backend API URL (if needed):  
 NEXT_PUBLIC_API_URL=https://ai-on-fhir-backend-aw7f.onrender.com
+GOOGLE_API_URL=https://translation.googleapis.com/language/translate/v2S
+GOOGLE_API_KEY=YOUR_GOOGLE_API_KEY
 
 
 4. Run the development server:  
