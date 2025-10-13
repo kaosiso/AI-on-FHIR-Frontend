@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# AI-on-FHIR Frontend
 
-## Getting Started
+A React/Next.js frontend application for querying and visualizing healthcare data using natural language. This app connects to the AI-on-FHIR backend to interpret user queries and display simulated FHIR data in an intuitive, multi-language, and responsive interface.
 
-First, run the development server:
+## Live Demo
 
-```bash
+[https://ai-on-fhir-frontend-plum.vercel.app](https://ai-on-fhir-frontend-plum.vercel.app)
+
+## Features
+
+- **Natural Language Query Input**  
+  Users can enter queries like "Show me all patients with asthma." in English, Spanish, French, and Espanyol.  
+  Auto-suggestions for medical conditions such as asthma, diabetes, and hypertension.  
+  Displays the corresponding generated FHIR URL dynamically.
+
+- **Dynamic Data Visualization**  
+  Query results are visualized in table and chart formats.  
+  - Table shows patient name, age, and condition.  
+  - Bar chart visualizes patients per condition.  
+  - Pie chart shows condition distribution.
+
+- **Filters**  
+  Supports age filters (e.g., over/under a certain age) and condition filters.  
+  Updates query results dynamically based on filter selections.
+
+- **Internationalization (i18n)**  
+  Multi-language support with English, Spanish, French, and Italian selectable via a dropdown toggle.
+
+- **Responsive & Clean UI**  
+  Built with TailwindCSS, shadCn styling, and React hooks for a smooth, modern user experience across devices.
+
+## Tech Stack
+
+- React  
+- Next.js  
+- TailwindCSS  
+- shadCn UI components  
+- Chart.js or Recharts (for charts)  
+- i18next (for internationalization)
+
+## Installation
+
+1. Clone the repository:  
+git clone https://github.com/kaosiso/AI-on-FHIR-Frontend.git
+cd AI-on-FHIR-Frontend
+
+
+2. Install dependencies:  
+npm install
+
+or
+yarn install
+
+
+3. Create a `.env.local` file to set backend API URL (if needed):  
+NEXT_PUBLIC_API_URL=https://ai-on-fhir-backend-aw7f.onrender.com
+
+
+4. Run the development server:  
 npm run dev
-# or
+
+or
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Usage
 
-## Learn More
+- Type natural language queries into the input box.  
+- Use the filters and language selector to refine results.  
+- View patient data visually through tables and charts.
 
-To learn more about Next.js, take a look at the following resources:
+## Contributing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Contributions are welcome! Please open an issue or submit a pull request.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
+[MIT License](LICENSE)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contact
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For any questions or requests, please contact the maintainer.
